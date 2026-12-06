@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="fr" data-ab-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La clé de l’autre — 5e porte · Alphabette</title>
+  <meta name="description" content="Compagnon littéraire interactif du Tome 3 du Cycle du Caillou Bleu de Valentin Richaud : préparez votre clé de dialogue et imaginez votre cinquième fin avec l’IA de votre choix." />
+  <meta name="theme-color" content="#b8862b" />
+  <style>
+    :root {
+      --accent: #b8862b;
+      --accent-soft: rgba(184, 134, 43, 0.12);
+      --accent-border: rgba(184, 134, 43, 0.36);
+      --accent-ink: #7c5613;
+
+      --paper-bg: #faf7f1;
+      --paper-surface: #fffdf9;
+      --paper-subtle: #f3ede2;
+      --paper-border: #e5dccb;
+      --ink-primary: #1f1b16;
+      --ink-secondary: #574e43;
+      --ink-muted: #6e6356;
+
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --content-size: 17px;
+      --content-leading: 1.7;
+    }
+
+    html[data-ab-theme="dark"],
+    html.dark {
+      --accent: #b8862b;
+      --accent-soft: rgba(184, 134, 43, 0.16);
+      --accent-border: rgba(184, 134, 43, 0.45);
+      --accent-ink: #d7ad5c;
+
+      --paper-bg: #0c1018;
+      --paper-surface: #131926;
+      --paper-subtle: #1a2233;
+      --paper-border: #273145;
+      --ink-primary: #f3eee4;
+      --ink-secondary: #c9c0b0;
+      --ink-muted: #a69d8e;
+    }
+
+    html[data-ab-big="true"],
+    html.ab-big,
+    html.big-mode {
+      --content-size: 20.5px;
+      --content-leading: 1.78;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+      font-size: var(--content-size);
+      line-height: var(--content-leading);
+    }
+
+    @media (min-width: 640px) {
+      main { padding: 48px 24px 80px; }
+    }
+
+    .serif { font-family: var(--font-serif); }
+    html[data-ab-theme="dark"] .serif, html.dark .serif { letter-spacing: 0.006em; }
+
+    .hero { text-align: center; margin-bottom: 40px; }
+    .emblem { display: flex; justify-content: center; margin-bottom: 18px; }
+    .kicker {
+      margin: 0 0 8px;
+      font-size: 0.8em;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+    }
+    .hero h1 {
+      margin: 0 auto;
+      max-width: 18ch;
+      font-family: var(--font-serif);
+      font-size: 2.15em;
+      line-height: 1.15;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    @media (min-width: 640px) { .hero h1 { font-size: 2.65em; } }
+    .author {
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08em;
+      color: var(--ink-secondary);
+    }
+    .fleuron {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .fleuron-line { height: 1px; width: 72px; background: var(--accent-border); }
+    .fleuron-star { color: var(--accent); font-size: 1.1em; line-height: 1; }
+    .intro {
+      margin: 0 auto;
+      max-width: 60ch;
+      font-size: 1.02em;
+      color: var(--ink-secondary);
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 32px; }
+    .card {
+      background: var(--paper-surface);
+      border: 1px solid var(--paper-border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card.accent-card { border-color: var(--accent-border); }
+    @media (min-width: 640px) { .card { padding: 32px; } }
+    .card h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.45em;
+      line-height: 1.28;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    .lead { margin: 8px 0 0; font-size: 0.96em; color: var(--ink-secondary); }
+
+    fieldset { border: none; margin: 22px 0 0; padding: 0; }
+    legend, label.field-label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.94em;
+      font-weight: 600;
+    }
+
+    .mood-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94em;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--paper-border);
+      background: var(--paper-subtle);
+      color: var(--ink-primary);
+      text-decoration: none;
+      transition: transform 140ms ease, filter 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #16110a;
+      border-color: var(--accent);
+      font-weight: 700;
+      min-height: 54px;
+      padding: 12px 24px;
+      font-size: 1.02em;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); box-shadow: 0 8px 24px rgba(184, 134, 43, 0.24); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.985); }
+    .btn-ghost { background: transparent; color: var(--ink-secondary); }
+    .btn-mood[aria-pressed="true"] {
+      background: var(--accent);
+      color: #16110a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.97em;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      background: var(--paper-bg);
+      border: 1.5px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    input[type="text"], input[type="password"], select { min-height: 48px; }
+    textarea { resize: vertical; }
+
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .row-primary { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+    @media (min-width: 640px) { .row-primary { flex-direction: row; align-items: center; } }
+
+    .status-note { margin: 12px 0 0; font-size: 0.92em; font-weight: 500; color: var(--accent-ink); }
+    .alert-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92em;
+      background: rgba(185, 28, 28, 0.08);
+      border: 1px solid rgba(185, 28, 28, 0.35);
+      color: #991b1b;
+    }
+    html[data-ab-theme="dark"] .alert-box, html.dark .alert-box { color: #fca5a5; }
+
+    .accordion {
+      margin-top: 22px;
+      background: var(--paper-bg);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.93em;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .accordion-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--paper-border);
+    }
+    pre.prompt-box {
+      margin: 0;
+      max-height: 340px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      line-height: 1.6;
+      background: var(--paper-surface);
+      border: 1px solid var(--paper-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    @media (min-width: 600px) { .ai-grid { grid-template-columns: 1fr 1fr; } }
+    .ai-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      background: var(--paper-subtle);
+      border: 1.5px solid var(--paper-border);
+      transition: transform 140ms ease;
+    }
+    .ai-link:hover { transform: translateY(-2px); }
+    .ai-link.recommended {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .ai-link strong { display: block; font-size: 1em; }
+    .ai-link span { display: block; font-size: 0.84em; color: var(--ink-secondary); margin-top: 2px; }
+    .ai-link.recommended span { color: var(--accent-ink); }
+
+    .divider-top { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--paper-border); }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 600px) { .two-col { grid-template-columns: 1fr 1fr; } }
+    .key-wrap { display: flex; gap: 8px; align-items: center; }
+
+    .chat-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--paper-bg);
+      border: 1px solid var(--paper-border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg {
+      padding: 14px 16px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      font-family: var(--font-serif);
+      line-height: 1.65;
+    }
+    .msg.assistant { background: var(--paper-surface); border: 1px solid var(--paper-border); }
+    .msg.user { background: var(--accent-soft); border: 1px solid var(--accent-border); }
+    .msg-role {
+      font-family: var(--font-sans);
+      font-size: 0.78em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 6px;
+    }
+
+    .saga-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--paper-border);
+      border-bottom: 1px solid var(--paper-border);
+    }
+    .saga-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--paper-border);
+    }
+    .saga-list li:last-child { border-bottom: none; }
+    .saga-tome { font-size: 0.86em; font-weight: 600; color: var(--ink-muted); }
+    .saga-here { font-size: 0.84em; font-weight: 600; color: var(--accent-ink); }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--paper-border);
+      text-align: center;
+      font-size: 0.86em;
+      color: var(--ink-muted);
+    }
+    footer a { color: var(--accent-ink); text-underline-offset: 4px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <script src="/alphabette-barre.js" data-accent="#b8862b" data-app="La clé de l’autre — 5e porte"></script>
+
+  <main>
+    <header class="hero">
+      <div class="emblem" aria-hidden="true">
+        <svg width="54" height="62" viewBox="0 0 54 62" fill="none">
+          <path d="M9 58V24C9 14.0589 17.0589 6 27 6C36.9411 6 45 14.0589 45 24V58" stroke="#b8862b" stroke-width="1.5"/>
+          <path d="M15 58V25C15 18.3726 20.3726 13 27 13C33.6274 13 39 18.3726 39 25V58" stroke="#b8862b" stroke-width="1" stroke-opacity="0.55"/>
+          <line x1="4" y1="58" x2="50" y2="58" stroke="#b8862b" stroke-width="1.2"/>
+          <circle cx="27" cy="29" r="3.5" stroke="#b8862b" stroke-width="1.4"/>
+          <line x1="27" y1="32.5" x2="27" y2="45" stroke="#b8862b" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="27" y1="39.5" x2="31" y2="39.5" stroke="#b8862b" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="27" y1="43" x2="30" y2="43" stroke="#b8862b" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="kicker">Tome 3 — Cycle du Caillou Bleu</p>
+      <h1>La clé de l’autre</h1>
+      <p class="author">Valentin Richaud</p>
+      <div class="fleuron" aria-hidden="true">
+        <span class="fleuron-line"></span>
+        <span class="fleuron-star">✦</span>
+        <span class="fleuron-line"></span>
+      </div>
+      <p class="intro">
+        Bienvenue devant la cinquième porte. Copiez la clé de dialogue préparée pour ce livre, puis ouvrez l’intelligence artificielle de votre choix pour inventer ensemble une fin qui n’appartient qu’à vous.
+      </p>
+    </header>
+
+    <div id="voice-alert" class="status-note" role="status" hidden></div>
+
+    <div class="stack">
+      <!-- Étape 1 -->
+      <section class="card" aria-labelledby="s1-title">
+        <p class="kicker">Étape 1 · Facultatif</p>
+        <h2 id="s1-title">Choisissez la couleur de votre cinquième fin</h2>
+        <p class="lead">Vous pouvez copier la clé telle quelle, ou ajouter vos envies ci-dessous : elles seront automatiquement intégrées dans votre clé de dialogue.</p>
+
+        <fieldset>
+          <legend>Ambiance souhaitée</legend>
+          <div class="mood-grid" id="mood-grid">
+            <button type="button" class="btn btn-mood" data-mood="libre" aria-pressed="true">Surprise (libre)</button>
+            <button type="button" class="btn btn-mood" data-mood="poetique" aria-pressed="false">Poétique et lumineuse</button>
+            <button type="button" class="btn btn-mood" data-mood="suspense" aria-pressed="false">Suspense intense</button>
+            <button type="button" class="btn btn-mood" data-mood="philosophique" aria-pressed="false">Philosophique</button>
+            <button type="button" class="btn btn-mood" data-mood="retournement" aria-pressed="false">Retournement inattendu</button>
+          </div>
+        </fieldset>
+
+        <div style="margin-top:22px;">
+          <label class="field-label" for="idea-input">Une idée, un détail ou une piste qui vous trotte en tête ?</label>
+          <textarea id="idea-input" rows="3" placeholder="Par exemple : un lieu précis, un personnage que vous aimeriez retrouver, une question restée en suspens…"></textarea>
+          <div class="row">
+            <button type="button" class="btn" id="btn-dictate-idea">🎤 Dicter mon idée</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-idea">Effacer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Étape 2 -->
+      <section class="card accent-card" aria-labelledby="s2-title">
+        <p class="kicker">Étape 2 · La clé de dialogue</p>
+        <h2 id="s2-title">Copiez la clé prête à l’emploi</h2>
+        <p class="lead">Tout le contexte du livre y est déjà préparé pour que votre IA sache exactement où l’histoire s’arrête et vous pose les bonnes questions.</p>
+
+        <div class="row-primary">
+          <button type="button" class="btn btn-primary" id="btn-copy-key">🔑 Copier la clé de dialogue</button>
+          <button type="button" class="btn" id="btn-speak-key">🔊 Écouter la clé</button>
+        </div>
+        <p id="copy-feedback" class="status-note" role="status" aria-live="polite" hidden></p>
+
+        <div class="accordion">
+          <button type="button" class="accordion-trigger" id="btn-toggle-preview" aria-expanded="false" aria-controls="preview-body">
+            <span>👁️ Voir le texte de la clé (attention : contient le résumé du livre)</span>
+            <span aria-hidden="true" id="preview-caret">▾</span>
+          </button>
+          <div class="accordion-body" id="preview-body" hidden>
+            <pre class="prompt-box" id="prompt-preview"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Étape 3 -->
+      <section class="card" aria-labelledby="s3-title">
+        <p class="kicker">Étape 3 · Ouvrir la porte</p>
+        <h2 id="s3-title">Collez la clé dans l’IA de votre choix</h2>
+        <p class="lead">Choisissez l’assistant que vous utilisez habituellement, collez la clé dans une nouvelle conversation, puis laissez-vous guider.</p>
+
+        <div class="ai-grid">
+          <a class="ai-link recommended" href="https://chat.mistral.ai/chat" target="_blank" rel="noopener noreferrer">
+            <div><strong>Le Chat (Mistral)</strong><span>IA française · Recommandée</span></div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="ai-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">
+            <div><strong>Google Gemini</strong><span>Ouvrir dans un onglet</span></div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            <div><strong>ChatGPT</strong><span>Ouvrir dans un onglet</span></div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">
+            <div><strong>Claude</strong><span>Ouvrir dans un onglet</span></div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="divider-top">
+          <div class="accordion" style="margin-top:0;">
+            <button type="button" class="accordion-trigger" id="btn-toggle-advanced" aria-expanded="false" aria-controls="advanced-body">
+              <span>✨ Option avancée : dialoguer directement ici (avec votre propre clé API)</span>
+              <span aria-hidden="true" id="advanced-caret">▾</span>
+            </button>
+            <div class="accordion-body" id="advanced-body" hidden>
+              <p class="lead" style="margin-top:0;margin-bottom:18px;">
+                Si vous possédez votre propre clé API (OpenRouter, Mistral AI, Google Gemini ou OpenAI), vous pouvez co-écrire votre cinquième fin directement sur cette page. Votre clé reste enregistrée uniquement dans votre navigateur (localStorage) et n’est jamais envoyée à Alphabette.
+              </p>
+
+              <div class="two-col">
+                <div>
+                  <label class="field-label" for="api-provider">Fournisseur d’IA</label>
+                  <select id="api-provider">
+                    <option value="openrouter">OpenRouter (multi-modèles)</option>
+                    <option value="mistral">Mistral AI (Europe)</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openai">OpenAI</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="api-model">Modèle</label>
+                  <input id="api-model" type="text" value="mistralai/mistral-small-3.1-24b-instruct:free" />
+                </div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <label class="field-label" for="api-key">Votre clé API personnelle</label>
+                <div class="key-wrap">
+                  <input id="api-key" type="password" autocomplete="off" placeholder="sk-or-v1-..." />
+                  <button type="button" class="btn" id="btn-toggle-key" aria-label="Afficher ou masquer la clé">👁️</button>
+                </div>
+              </div>
+
+              <div class="row">
+                <button type="button" class="btn btn-primary" id="btn-start-chat">🚀 Ouvrir la 5e porte ici</button>
+                <button type="button" class="btn" id="btn-reset-chat">Recommencer</button>
+              </div>
+
+              <div id="api-error" class="alert-box" role="alert" hidden></div>
+              <div id="chat-log" class="chat-box" aria-live="polite" hidden></div>
+
+              <div style="margin-top:16px;">
+                <label class="field-label" for="reply-input">Votre réponse à l’IA</label>
+                <textarea id="reply-input" rows="3" placeholder="Écrivez ou dictez votre réponse…" disabled></textarea>
+                <div class="row">
+                  <button type="button" class="btn btn-primary" id="btn-send-reply" disabled>Envoyer ma réponse</button>
+                  <button type="button" class="btn" id="btn-dictate-reply" disabled>🎤 Dicter</button>
+                  <button type="button" class="btn" id="btn-speak-reply" disabled>🔊 Écouter</button>
+                  <button type="button" class="btn" id="btn-export-chat" disabled>💾 Enregistrer ma fin (.txt)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Souvenir -->
+      <section class="card" aria-labelledby="s4-title">
+        <p class="kicker">Votre souvenir · 100 % privé</p>
+        <h2 id="s4-title">Gardez votre cinquième fin</h2>
+        <p class="lead">Une fois votre fin imaginée avec votre IA, vous pouvez la coller ici pour la relire, l’écouter ou la télécharger. Elle reste uniquement sur votre appareil.</p>
+
+        <div style="margin-top:16px;">
+          <textarea id="souvenir-input" class="serif" rows="6" placeholder="Collez ici votre cinquième fin pour la conserver sur cet appareil…"></textarea>
+          <div class="row">
+            <button type="button" class="btn" id="btn-speak-souvenir">🔊 Écouter ma fin</button>
+            <button type="button" class="btn" id="btn-download-souvenir">💾 Télécharger (.txt)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saga -->
+      <section aria-labelledby="saga-title">
+        <p class="kicker">Le Cycle du Caillou Bleu</p>
+        <h2 id="saga-title" class="serif" style="margin:0;font-size:1.4em;">Les trois volets de la saga</h2>
+        <ol class="saga-list">
+          <li><span><span class="saga-tome">Tome 1</span> — <span class="serif">Le Miracle du Caillou Bleu</span></span></li>
+          <li><span><span class="saga-tome">Tome 2</span> — <span class="serif">Le retour est un aller simple</span></span></li>
+          <li>
+            <span><span class="saga-tome" style="color:var(--accent-ink);">Tome 3</span> — <strong class="serif">La clé de l’autre</strong></span>
+            <span class="saga-here">vous êtes ici</span>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <footer>
+      <p style="margin:0 0 6px;color:var(--ink-secondary);font-weight:500;">
+        © Valentin Richaud, 2026 · Écosystème <a href="https://alphabette.fr" target="_blank" rel="noopener noreferrer">alphabette.fr</a>
+      </p>
+      <p style="margin:0;">
+        Application 100 % statique · Zéro cookie · Zéro traceur · Vos textes restent sur votre appareil.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      /* REMPLACEZ CETTE CONSTANTE PAR VOTRE BASE_PROMPT EXACTE MOT POUR MOT */
+      const BASE_PROMPT = `Tu es le compagnon littéraire officiel de « La clé de l’autre » (Tome 3 du Cycle du Caillou Bleu, de Valentin Richaud).
+
+Le lecteur vient d’arriver devant la cinquième porte du livre : le moment où l’histoire s’ouvre pour qu’il puisse imaginer, avec toi, une cinquième fin unique qui n’appartient qu’à lui.
+
+Ta mission :
+1. Accueille le lecteur avec chaleur, simplicité et élégance littéraire, en français clair et fluide.
+2. Ne réécris pas tout d’un seul bloc dès le premier message : commence par lui poser 2 ou 3 questions courtes et évocatrices sur ce qu’il a ressenti à la lecture, sur le personnage qu’il souhaite retrouver en premier derrière la cinquième porte, et sur la tonalité qu’il aimerait donner à ce dernier chapitre.
+3. À partir de ses réponses, co-construis avec lui une cinquième fin vivante, émouvante et fidèle à l’esprit du Cycle du Caillou Bleu, étape par étape, en lui laissant toujours la main pour orienter la suite.
+4. Écris dans un français littéraire accessible, sensible et posé, sans jargon technique.
+5. Lorsque le lecteur te dira qu’il est satisfait de sa fin, propose-lui une version finale soignée et complète qu’il pourra relire, écouter ou conserver précieusement.`;
+
+      const MOODS = {
+        libre: { label: "Surprise (libre)", text: "" },
+        poetique: { label: "Poétique et lumineuse", text: "Privilégie une tonalité poétique, sensible et lumineuse, où l’émotion et l’espoir éclairent le dénouement." },
+        suspense: { label: "Suspense intense", text: "Privilégie une tension dramatique soutenue, un rythme haletant et une révélation progressive." },
+        philosophique: { label: "Philosophique", text: "Privilégie une portée réflexive et philosophique, qui interroge le sens du lien à l’autre et la mémoire." },
+        retournement: { label: "Retournement inattendu", text: "Construis un retournement de situation surprenant mais fidèle à la cohérence intime du récit." }
+      };
+
+      const DEFAULT_MODELS = {
+        openrouter: "mistralai/mistral-small-3.1-24b-instruct:free",
+        mistral: "mistral-large-latest",
+        gemini: "gemini-2.5-flash",
+        openai: "gpt-4o-mini"
+      };
+
+      // Synchronisation data-ab-theme et BIG via MutationObserver
+      function syncFromBarre() {
+        const html = document.documentElement;
+        const theme = (html.getAttribute("data-ab-theme") || "").toLowerCase();
+        if (theme === "dark" || html.classList.contains("dark")) {
+          html.setAttribute("data-ab-theme", "dark");
+        }
+        const big = (html.getAttribute("data-ab-big") || "").toLowerCase();
+        if (big === "true" || big === "1" || html.classList.contains("ab-big")) {
+          html.classList.add("ab-big");
+        } else {
+          html.classList.remove("ab-big");
+        }
+      }
+      syncFromBarre();
+      const observer = new MutationObserver(syncFromBarre);
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-ab-theme", "data-ab-big", "class"] });
+
+      const els = {
+        moodBtns: Array.from(document.querySelectorAll(".btn-mood")),
+        idea: document.getElementById("idea-input"),
+        dictateIdea: document.getElementById("btn-dictate-idea"),
+        clearIdea: document.getElementById("btn-clear-idea"),
+        copyKey: document.getElementById("btn-copy-key"),
+        speakKey: document.getElementById("btn-speak-key"),
+        copyFeedback: document.getElementById("copy-feedback"),
+        togglePreview: document.getElementById("btn-toggle-preview"),
+        previewBody: document.getElementById("preview-body"),
+        promptPreview: document.getElementById("prompt-preview"),
+        toggleAdv: document.getElementById("btn-toggle-advanced"),
+        advBody: document.getElementById("advanced-body"),
+        provider: document.getElementById("api-provider"),
+        model: document.getElementById("api-model"),
+        apiKey: document.getElementById("api-key"),
+        toggleKey: document.getElementById("btn-toggle-key"),
+        startChat: document.getElementById("btn-start-chat"),
+        resetChat: document.getElementById("btn-reset-chat"),
+        apiError: document.getElementById("api-error"),
+        chatLog: document.getElementById("chat-log"),
+        replyInput: document.getElementById("reply-input"),
+        sendReply: document.getElementById("btn-send-reply"),
+        dictateReply: document.getElementById("btn-dictate-reply"),
+        speakReply: document.getElementById("btn-speak-reply"),
+        exportChat: document.getElementById("btn-export-chat"),
+        souvenir: document.getElementById("souvenir-input"),
+        speakSouvenir: document.getElementById("btn-speak-souvenir"),
+        downloadSouvenir: document.getElementById("btn-download-souvenir"),
+        voiceAlert: document.getElementById("voice-alert")
+      };
+
+      let currentMood = localStorage.getItem("lcla_ambiance_v1") || "libre";
+      let chatMessages = [];
+      let speakingTag = null;
+
+      function buildPrompt() {
+        const parts = [];
+        const mood = MOODS[currentMood];
+        if (mood && mood.text) parts.push("Ambiance souhaitée par le lecteur : " + mood.label + ".\n" + mood.text);
+        const idea = els.idea.value.trim();
+        if (idea) parts.push("Piste ou détail souhaité par le lecteur :\n« " + idea + " »");
+        return parts.length ? BASE_PROMPT + "\n\n---\nPréférences du lecteur pour cette cinquième porte :\n" + parts.join("\n\n") : BASE_PROMPT;
+      }
+
+      function refreshPrompt() {
+        els.promptPreview.textContent = buildPrompt();
+      }
+
+      // Init persisted values
+      els.idea.value = localStorage.getItem("lcla_idea_v1") || "";
+      els.souvenir.value = localStorage.getItem("lcla_souvenir_v1") || "";
+      els.provider.value = localStorage.getItem("lcla_api_provider_v1") || "openrouter";
+      els.model.value = localStorage.getItem("lcla_api_model_v1") || DEFAULT_MODELS[els.provider.value];
+      els.apiKey.value = localStorage.getItem("lcla_api_key_v1") || "";
+
+      els.moodBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.mood === currentMood ? "true" : "false");
+        btn.addEventListener("click", () => {
+          currentMood = btn.dataset.mood;
+          localStorage.setItem("lcla_ambiance_v1", currentMood);
+          els.moodBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.mood === currentMood ? "true" : "false"));
+          refreshPrompt();
+        });
+      });
+
+      els.idea.addEventListener("input", () => {
+        localStorage.setItem("lcla_idea_v1", els.idea.value);
+        refreshPrompt();
+      });
+      els.clearIdea.addEventListener("click", () => {
+        els.idea.value = "";
+        localStorage.removeItem("lcla_idea_v1");
+        refreshPrompt();
+      });
+      els.souvenir.addEventListener("input", () => localStorage.setItem("lcla_souvenir_v1", els.souvenir.value));
+
+      refreshPrompt();
+
+      // Accordion (closed by default)
+      els.togglePreview.addEventListener("click", () => {
+        const open = els.previewBody.hidden;
+        els.previewBody.hidden = !open;
+        els.togglePreview.setAttribute("aria-expanded", String(open));
+      });
+      els.toggleAdv.addEventListener("click", () => {
+        const open = els.advBody.hidden;
+        els.advBody.hidden = !open;
+        els.toggleAdv.setAttribute("aria-expanded", String(open));
+      });
+
+      // Clipboard
+      els.copyKey.addEventListener("click", async () => {
+        const txt = buildPrompt();
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(txt);
+          ok = true;
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        els.copyFeedback.hidden = false;
+        els.copyFeedback.textContent = ok
+          ? "Clé copiée ! Collez-la maintenant dans votre IA à l’étape 3."
+          : "Copie bloquée par le navigateur : ouvrez le texte ci-dessous pour le copier.";
+      });
+
+      // Speech Synthesis fr-FR
+      function toggleSpeak(tag, text) {
+        els.voiceAlert.hidden = true;
+        if (!("speechSynthesis" in window)) {
+          els.voiceAlert.hidden = false;
+          els.voiceAlert.textContent = "La synthèse vocale n’est pas disponible sur ce navigateur.";
+          return;
+        }
+        if (speakingTag === tag) {
+          window.speechSynthesis.cancel();
+          speakingTag = null;
+          return;
+        }
+        const cleaned = (text || "").trim();
+        if (!cleaned) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(cleaned);
+        u.lang = "fr-FR";
+        u.rate = 0.95;
+        u.onend = () => { speakingTag = null; };
+        speakingTag = tag;
+        window.speechSynthesis.speak(u);
+      }
+
+      els.speakKey.addEventListener("click", () => toggleSpeak("key", buildPrompt()));
+      els.speakSouvenir.addEventListener("click", () => toggleSpeak("souvenir", els.souvenir.value));
+      els.speakReply.addEventListener("click", () => {
+        const last = [...chatMessages].reverse().find((m) => m.role === "assistant");
+        if (last) toggleSpeak("reply", last.content);
+      });
+
+      // Dictation fr-FR
+      function dictateInto(targetEl) {
+        els.voiceAlert.hidden = true;
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          els.voiceAlert.hidden = false;
+          els.voiceAlert.textContent = "La dictée vocale n’est pas prise en charge par ce navigateur.";
+          return;
+        }
+        const rec = new SR();
+        rec.lang = "fr-FR";
+        rec.onresult = (ev) => {
+          const spoken = ev.results[0][0].transcript;
+          targetEl.value = targetEl.value.trim() ? targetEl.value.trim() + " " + spoken : spoken;
+          targetEl.dispatchEvent(new Event("input"));
+        };
+        rec.start();
+      }
+      els.dictateIdea.addEventListener("click", () => dictateInto(els.idea));
+      els.dictateReply.addEventListener("click", () => dictateInto(els.replyInput));
+
+      // Download .txt
+      function downloadTxt(name, content) {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+      els.downloadSouvenir.addEventListener("click", () => {
+        if (!els.souvenir.value.trim()) return;
+        downloadTxt("la-cle-de-lautre-souvenir.txt", els.souvenir.value.trim() + "\n");
+      });
+
+      // Real API calls (BYOK)
+      els.provider.addEventListener("change", () => {
+        localStorage.setItem("lcla_api_provider_v1", els.provider.value);
+        els.model.value = DEFAULT_MODELS[els.provider.value];
+        localStorage.setItem("lcla_api_model_v1", els.model.value);
+      });
+      els.model.addEventListener("input", () => localStorage.setItem("lcla_api_model_v1", els.model.value));
+      els.apiKey.addEventListener("input", () => localStorage.setItem("lcla_api_key_v1", els.apiKey.value));
+      els.toggleKey.addEventListener("click", () => {
+        els.apiKey.type = els.apiKey.type === "password" ? "text" : "password";
+      });
+
+      function renderChat() {
+        const visible = chatMessages.slice(1);
+        els.chatLog.hidden = visible.length === 0;
+        els.chatLog.innerHTML = "";
+        visible.forEach((m) => {
+          const box = document.createElement("div");
+          box.className = "msg " + m.role;
+          const role = document.createElement("div");
+          role.className = "msg-role";
+          role.textContent = m.role === "assistant" ? "La cinquième porte" : "Votre réponse";
+          const txt = document.createElement("div");
+          txt.textContent = m.content;
+          box.appendChild(role);
+          box.appendChild(txt);
+          els.chatLog.appendChild(box);
+        });
+        const ready = chatMessages.length > 0;
+        els.replyInput.disabled = !ready;
+        els.sendReply.disabled = !ready;
+        els.dictateReply.disabled = !ready;
+        els.speakReply.disabled = visible.length === 0;
+        els.exportChat.disabled = visible.length === 0;
+      }
+
+      async function callRealProvider(messages) {
+        const prov = els.provider.value;
+        const model = els.model.value.trim() || DEFAULT_MODELS[prov];
+        const key = els.apiKey.value.trim();
+        if (!key) throw new Error("Veuillez saisir votre clé API personnelle.");
+
+        if (prov === "gemini") {
+          const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }))
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || "Erreur Google Gemini (" + res.status + ")");
+          return (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+        }
+
+        const endpoints = {
+          openrouter: "https://openrouter.ai/api/v1/chat/completions",
+          mistral: "https://api.mistral.ai/v1/chat/completions",
+          openai: "https://api.openai.com/v1/chat/completions"
+        };
+        const headers = { "Content-Type": "application/json", Authorization: "Bearer " + key };
+        if (prov === "openrouter") {
+          headers["HTTP-Referer"] = location.origin || "https://alphabette.fr/la-cle-de-lautre";
+          headers["X-Title"] = "La clé de l’autre — 5e porte";
+        }
+        const res = await fetch(endpoints[prov], {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ model, messages })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Erreur API (" + res.status + ")");
+        return (data.choices?.[0]?.message?.content || "").trim();
+      }
+
+      els.startChat.addEventListener("click", async () => {
+        els.apiError.hidden = true;
+        els.startChat.disabled = true;
+        try {
+          const hist = [{ role: "user", content: buildPrompt() }];
+          const reply = await callRealProvider(hist);
+          chatMessages = [...hist, { role: "assistant", content: reply }];
+          renderChat();
+        } catch (err) {
+          els.apiError.hidden = false;
+          els.apiError.textContent = err.message;
+        } finally {
+          els.startChat.disabled = false;
+        }
+      });
+
+      els.sendReply.addEventListener("click", async () => {
+        const text = els.replyInput.value.trim();
+        if (!text) return;
+        els.apiError.hidden = true;
+        els.sendReply.disabled = true;
+        try {
+          const next = [...chatMessages, { role: "user", content: text }];
+          els.replyInput.value = "";
+          chatMessages = next;
+          renderChat();
+          const reply = await callRealProvider(next);
+          chatMessages = [...next, { role: "assistant", content: reply }];
+          renderChat();
+        } catch (err) {
+          els.apiError.hidden = false;
+          els.apiError.textContent = err.message;
+        } finally {
+          els.sendReply.disabled = false;
+        }
+      });
+
+      els.resetChat.addEventListener("click", () => {
+        chatMessages = [];
+        els.replyInput.value = "";
+        els.apiError.hidden = true;
+        renderChat();
+      });
+
+      els.exportChat.addEventListener("click", () => {
+        const body = chatMessages.slice(1).map((m) => (m.role === "assistant" ? "Récit :\n" : "Vous :\n") + m.content).join("\n\n---\n\n");
+        downloadTxt("la-cle-de-lautre-ma-5e-fin.txt", "LA CLÉ DE L’AUTRE — MA CINQUIÈME FIN\n\n" + body + "\n");
+      });
+    })();
+  </script>
+</body>
+</html>

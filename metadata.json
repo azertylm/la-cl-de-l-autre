@@ -1,0 +1,10 @@
+{
+  "name": "La clé de l’autre — 5e porte",
+  "description": "Compagnon littéraire interactif du Tome 3 du Cycle du Caillou Bleu de Valentin Richaud : préparez votre clé de dialogue et imaginez votre cinquième fin avec l’IA de votre choix.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
